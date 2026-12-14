@@ -109,3 +109,18 @@ export const IconoCuenta = (p) => (
     <path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8M12 17.5v-11" />
   </Icono>
 )
+
+export const IconoDescargar = (p) => (
+  <Icono {...p}>
+    <path d="M12 3v12M7 10l5 5 5-5" />
+    <path d="M5 21h14" />
+  </Icono>
+)
+
+export const IconoSinRed = (p) => (
+  <Icono {...p}>
+    <path d="M2 2l20 20" />
+    <path d="M8.5 16.5a5 5 0 0 1 7 0M5 13a10 10 0 0 1 5.17-2.39M19 13a10 10 0 0 0-2.17-1.53M2 8.82a15 15 0 0 1 4.17-2.65M22 8.82a15 15 0 0 0-11.29-3.76" />
+    <path d="M12 20h.01" />
+  </Icono>
+)

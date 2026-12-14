@@ -54,11 +54,17 @@ En el panel (`https://panel.tudominio.co`):
 
 Con los meseros, en el bar, cada uno con su celular:
 
-1. Entrar al panel y elegir la sucursal. Abajo están Pedidos, Cocina, Carta y Mesas.
+1. **Instalar la app en el celular de cada mesero** (y en la tablet de la cocina):
+   abrir `https://panel.tudominio.co`, tocar **Instalar app** arriba a la derecha
+   (Android) o, en iPhone, Safari → **Compartir** → **Agregar a inicio**. Queda
+   con el ícono de Mezzalia, en pantalla completa, y el ícono muestra cuántas mesas
+   esperan (Android y computador). Entrar y elegir la sucursal. Abajo están
+   Pedidos, Cocina, Carta y Mesas.
 2. Un compañero pide desde el QR de una mesa con "sin cebolla". Ver cómo llega a
    **Por confirmar**, revisar con la mesa y tocar **Confirmar mesa**.
 3. Ver el pedido en **Cocina**, con el "SIN" en rojo. Si la cocina tiene una tablet o
-   pantalla, dejar abierta la vista de Cocina.
+   pantalla, dejar abierta la vista de Cocina: la pantalla no se apaga mientras esté
+   abierta. Conectar la tablet al cargador.
 4. Un compañero toca **Pedir la cuenta**: en Pedidos aparece el aviso con
    **Ver cuenta**. Imprimirla o mostrarla al cajero para pasarla al POS.
 5. Repetir que la propina es **voluntaria**: se pregunta antes de facturar.

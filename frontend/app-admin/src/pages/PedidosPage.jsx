@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { useApiJson, useAuth } from '../context/AuthContext.jsx'
 import LlamadosPendientes from '../components/LlamadosPendientes.jsx'
 import MesasPorConfirmar from '../components/MesasPorConfirmar.jsx'
+import { useEnLinea } from '../app/pwa.js'
 
 const formatoPrecio = new Intl.NumberFormat('es-CO', {
   style: 'currency',
@@ -72,6 +73,7 @@ const ESTADOS_POR_VISTA = {
 }
 
 export default function PedidosPage() {
+  const enLinea = useEnLinea()
   const apiJson = useApiJson()
   const { usuario } = useAuth()
   // Habeas Data (documentacion-tecnica.md §10): borrar datos personales de
@@ -195,7 +197,12 @@ export default function PedidosPage() {
         <div>
           <h1 className="text-2xl font-semibold text-crema">Pedidos</h1>
           <p className="mt-1 flex items-center gap-2 text-sm text-crema/50">
-            {vista === 'activos' ? (
+            {vista === 'activos' && !enLinea ? (
+              <>
+                <span className="w-2 h-2 rounded-full bg-peligro" aria-hidden="true" />
+                Sin conexión · reintentando
+              </>
+            ) : vista === 'activos' ? (
               <>
                 <span className="relative flex w-2 h-2" aria-hidden="true">
                   <span className="absolute inset-0 rounded-full bg-exito opacity-60 animate-ping" />

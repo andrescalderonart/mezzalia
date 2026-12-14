@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
+import { actualizarContador } from '../app/pwa.js'
 import { useApiJson } from '../context/AuthContext.jsx'
 
 /**
@@ -65,6 +66,13 @@ export default function MesasPorConfirmar({ nombreMesa, onConfirmada }) {
       setOcupado(null)
     }
   }
+
+  // Contador en el ícono de la app instalada: mesas esperando al mesero.
+  const mesasPendientes = new Set(pedidos.map((p) => p.mesaId)).size
+  useEffect(() => {
+    actualizarContador('por-confirmar', mesasPendientes)
+  }, [mesasPendientes])
+  useEffect(() => () => actualizarContador('por-confirmar', 0), [])
 
   if (pedidos.length === 0) return null
 

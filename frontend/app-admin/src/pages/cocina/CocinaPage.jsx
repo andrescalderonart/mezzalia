@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
+import { useMantenerPantalla } from '../../app/pwa.js'
 import { Link } from 'react-router-dom'
 import { useApiJson } from '../../context/AuthContext.jsx'
 import { idsNuevos, minutosDesde, ordenarParaCocina, urgencia } from './logica.js'
@@ -69,6 +70,8 @@ const BORDE_URGENCIA = {
 }
 
 export default function CocinaPage() {
+  // La tablet de la cocina no debe apagarse en pleno servicio (app instalada o no).
+  useMantenerPantalla(true)
   const apiJson = useApiJson()
   const [pedidos, setPedidos] = useState({ RECIBIDO: [], EN_PREPARACION: [] })
   const [mesasPorId, setMesasPorId] = useState({})

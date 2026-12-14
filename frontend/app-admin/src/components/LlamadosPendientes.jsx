@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
+import { actualizarContador } from '../app/pwa.js'
 import { useApiJson } from '../context/AuthContext.jsx'
 import { Link } from 'react-router-dom'
 import { IconoCampana, IconoCuenta } from './iconos.jsx'
@@ -41,6 +42,11 @@ export default function LlamadosPendientes({ nombreMesa }) {
     const intervalo = setInterval(cargar, INTERVALO_POLLING_MS)
     return () => clearInterval(intervalo)
   }, [cargar])
+
+  useEffect(() => {
+    actualizarContador('llamados', llamados.length)
+  }, [llamados.length])
+  useEffect(() => () => actualizarContador('llamados', 0), [])
 
   async function atender(llamado) {
     setAtendiendoId(llamado.id)

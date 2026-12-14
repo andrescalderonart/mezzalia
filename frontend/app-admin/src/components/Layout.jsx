@@ -3,6 +3,8 @@ import { NavLink, Outlet, useLocation } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext.jsx'
 import LogoMark from './LogoMark.jsx'
 import TurnoWidget from './TurnoWidget.jsx'
+import BotonInstalar from './BotonInstalar.jsx'
+import { useEnLinea } from '../app/pwa.js'
 import {
   IconoCarta,
   IconoCerrar,
@@ -13,6 +15,7 @@ import {
   IconoReportes,
   IconoRestaurantes,
   IconoSalir,
+  IconoSinRed,
   IconoSucursales,
   IconoUsuarios,
 } from './iconos.jsx'
@@ -53,6 +56,7 @@ export default function Layout() {
   const { usuario, logout } = useAuth()
   const location = useLocation()
   const [masAbierto, setMasAbierto] = useState(false)
+  const enLinea = useEnLinea()
   const enlaces = enlacesPara(usuario?.rol)
   const principales = enlaces.filter((e) => e.principal)
 
@@ -84,6 +88,9 @@ export default function Layout() {
           ))}
         </nav>
 
+        <div className="px-3 pb-3">
+          <BotonInstalar className="w-full justify-center" />
+        </div>
         {usuario?.rol !== 'SUPER_ADMIN' && <TurnoWidget />}
         <Cuenta usuario={usuario} onSalir={logout} />
       </aside>
@@ -94,8 +101,20 @@ export default function Layout() {
         style={{ paddingTop: 'env(safe-area-inset-top)', boxSizing: 'content-box' }}
       >
         <LogoMark className="w-7 h-7" />
-        <span className="text-[15px] font-semibold tracking-tight text-crema">Mezzalia</span>
+        <span className="flex-1 text-[15px] font-semibold tracking-tight text-crema">Mezzalia</span>
+        <BotonInstalar />
       </header>
+
+      {!enLinea && (
+        <div
+          role="status"
+          className="print:hidden fixed inset-x-0 top-0 z-50 flex items-center justify-center gap-2 bg-peligro px-4 py-2 text-sm font-medium text-white"
+          style={{ paddingTop: 'max(0.5rem, env(safe-area-inset-top))' }}
+        >
+          <IconoSinRed className="w-4 h-4" />
+          Sin conexión: los pedidos nuevos no se están actualizando.
+        </div>
+      )}
 
       {/* min-w-0: sin esto un hijo ancho fuerza scroll horizontal de toda
           la página en celular (clásico bug de flexbox). pb extra en celular
